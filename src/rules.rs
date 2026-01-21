@@ -17,7 +17,7 @@ pub fn get_rule() -> Vec<Rule> {
             lhs: Symbol::NonTerminal("start".into()),
             rhs: vec![Symbol::NonTerminal("sum".into())],
         },
-        // Level 2: Sum
+        // Level 2: Sum - Subtract
         Rule {
             lhs: Symbol::NonTerminal("sum".into()),
             rhs: vec![
@@ -28,19 +28,51 @@ pub fn get_rule() -> Vec<Rule> {
         },
         Rule {
             lhs: Symbol::NonTerminal("sum".into()),
+            rhs: vec![
+                Symbol::NonTerminal("sum".into()),
+                Symbol::Terminal("-".into()),
+                Symbol::NonTerminal("mul".into()),
+            ],
+        },
+        Rule {
+            lhs: Symbol::NonTerminal("sum".into()),
             rhs: vec![Symbol::NonTerminal("mul".into())],
         },
-        // Level 3: Mul
+        // Level 3: Mul - Division
         Rule {
             lhs: Symbol::NonTerminal("mul".into()),
             rhs: vec![
                 Symbol::NonTerminal("mul".into()),
                 Symbol::Terminal("*".into()),
-                Symbol::NonTerminal("term".into()),
+                Symbol::NonTerminal("pow".into()),
             ],
         },
         Rule {
             lhs: Symbol::NonTerminal("mul".into()),
+            rhs: vec![
+                Symbol::NonTerminal("mul".into()),
+                Symbol::Terminal("/".into()),
+                Symbol::NonTerminal("pow".into()),
+            ],
+        },
+        Rule {
+            lhs: Symbol::NonTerminal("mul".into()),
+            rhs: vec![Symbol::NonTerminal("pow".into())],
+        },
+        // Level 3.5:
+        // // Rule: pow -> term ^ pow
+        // Note the Right Recursion here (pow is on the right)
+        Rule {
+            lhs: Symbol::NonTerminal("pow".into()),
+            rhs: vec![
+                Symbol::NonTerminal("term".into()),
+                Symbol::Terminal("^".into()),
+                Symbol::NonTerminal("pow".into()),
+            ],
+        },
+        // Rule: pow -> term (Fall through)
+        Rule {
+            lhs: Symbol::NonTerminal("pow".into()),
             rhs: vec![Symbol::NonTerminal("term".into())],
         },
         // Level 4: Term

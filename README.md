@@ -6,8 +6,9 @@ A simple implementation of the Earley parsing algorithm in Rust for parsing arit
 
 This parser can parse mathematical expressions like `10 + 5 * 2` and build a parse tree respecting operator precedence (multiplication before addition). It supports:
 - Numbers (0-9, multi-digit)
-- Addition (+)
-- Multiplication (*)
+- Addition (+) and subtraction (-)
+- Multiplication (*) and division (/)
+- Exponentiation (^)
 - Parentheses for grouping
 
 ## How to Run
